@@ -10,11 +10,12 @@
         {% if post.photo %}<img src="{{ post.photo.url }}" alt="Broad exterior view of {{ post.title }}">{% else %}<div class="detail-placeholder"><span>◈</span><p>No photo was added</p></div>{% endif %}
       </div>
       <div class="detail-heading">
-        <div class="card-meta"><span class="type-pill type-{{ post.post_type|lower }}">{{ post.get_post_type_display }}</span><span class="status-pill status-{{ post.status|lower }}">{{ post.get_status_display }}</span></div>
+        <div class="card-meta"><span class="type-pill type-{{ post.post_type|lower }}">{{ post.get_post_type_display }}</span><span class="status-pill status-{{ post.status|lower }}">{{ post.get_status_display }}</span><span class="subtle-chip">{{ post.get_category_display }}</span></div>
         <h1>{{ post.title }}</h1>
         <p class="detail-author">Posted by <strong>{{ post.author.first_name|default:post.author.username }}</strong>{% if post.approximate_date %} · Approx. {{ post.approximate_date|date:"M j, Y" }}{% endif %}</p>
       </div>
       <div class="description-panel"><span class="eyebrow">Broad description</span><p>{{ post.description|linebreaksbr }}</p></div>
+      {% if show_matches %}{% include "core/_possible_matches.html" %}{% endif %}
       {% if post.status == "TURNED_OVER" %}<div class="form-callout guardhouse-callout"><strong>At the guard house</strong><span>Online claims are closed. Pickup is handled in person within school premises.</span></div>{% endif %}
       {% if post.status == "RETURNED" and user_claim and post.returned_application_id == user_claim.pk %}
       <div class="claim-notice"><strong>Finder recorded a return to you.</strong><span>Confirm receipt after you physically have the item.</span>
